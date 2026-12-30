@@ -1,0 +1,21 @@
+# Render.com deployment for the CareerConnect backend (Web Service)
+# Root directory: backend
+services:
+  - type: web
+    name: careerconnect-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false # set to your MongoDB Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false # set to your Vercel frontend URL, e.g. https://careerconnect.vercel.app
+      - key: NODE_VERSION
+        value: "20"
